@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TeluGuard - Admin Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="admin-page">
+    <div class="bg-gradient"></div>
+    <div class="bg-grid"></div>
+
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <span class="logo-icon">🛠️</span>
+                <span class="logo-text">Admin Dashboard</span>
+            </div>
+            <nav class="nav">
+                <a href="index.html" class="nav-btn">⬅️ Back to Chat</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main">
+        <section class="admin-stats-grid">
+            <div class="stat-card">
+                <h3 class="stat-label">Total Documents</h3>
+                <div class="stat-value" id="totalDocs">0</div>
+            </div>
+            <div class="stat-card">
+                <h3 class="stat-label">Vector Dimension</h3>
+                <div class="stat-value" id="vectorDim">384</div>
+            </div>
+            <div class="stat-card">
+                <h3 class="stat-label">System Status</h3>
+                <div class="stat-value status-healthy" id="systemStatus">Online</div>
+            </div>
+        </section>
+
+        <header class="admin-header">
+            <div>
+                <h1 class="admin-title">🛡️ Telugu Seva AI</h1>
+                <p class="admin-subtitle">పరిపాలన నియంత్రణ ప్యానెల్ (Admin Control Panel)</p>
+            </div>
+            <button class="action-btn danger" id="logoutBtn">🚪 Logout</button>
+        </header>
+
+        <section class="admin-actions">
+            <h2 class="section-title">Database Management</h2>
+            <div class="actions-grid">
+                <div class="action-card">
+                    <h3>🚀 Index All Data</h3>
+                    <p>Scan and index all PDF/JSON files from the raw data directory.</p>
+                    <button class="action-btn primary" id="indexAllBtn">Index Now</button>
+                    <div id="indexProgress" class="action-feedback"></div>
+                </div>
+
+                <div class="action-card">
+                    <h3>📤 Upload PDF</h3>
+                    <p>Manually upload a new government scheme policy PDF.</p>
+                    <input type="file" id="pdfUpload" accept=".pdf" style="display: none;">
+                    <button class="action-btn secondary" onclick="document.getElementById('pdfUpload').click()">Choose
+                        File</button>
+                    <span id="fileNameDisplay" class="file-name"></span>
+                    <button class="action-btn primary" id="uploadBtn" disabled>Upload & Index</button>
+                    <div id="uploadProgress" class="action-feedback"></div>
+                </div>
+
+                <div class="action-card danger-card">
+                    <h3>⚠️ Clear Database</h3>
+                    <p>Wipe all indexed data from the vector store. This cannot be undone.</p>
+                    <button class="action-btn danger" id="clearDbBtn">Delete Everything</button>
+                    <div id="clearProgress" class="action-feedback"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="admin-data-viewer">
+            <div class="section-header">
+                <h2 class="section-title">Database Viewer</h2>
+                <button class="action-btn secondary" id="refreshDataBtn">🔄 Refresh Data</button>
+            </div>
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Scheme ID</th>
+                            <th>Content Chunk</th>
+                            <th>Language</th>
+                            <th>Source</th>
+                        </tr>
+                    </thead>
+                    <tbody id="documentsTableBody">
+                        <!-- Data will be populated here -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script src="admin.js"></script>
+</body>
+
+</html>
